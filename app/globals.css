@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0f1c2e;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 163, 61, 0.08), transparent),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: auto, 100% 3px;
+}
+
+::selection {
+  background-color: #e8a33d;
+  color: #0f1c2e;
+}
+
+/* Index-card control rail: a perforated tab edge, like a library catalog card */
+.index-card {
+  position: relative;
+  background-color: #fbf7ee;
+  border-radius: 2px 14px 14px 2px;
+}
+
+.index-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #c4573b 0px,
+    #c4573b 8px,
+    transparent 8px,
+    transparent 20px
+  );
+  border-radius: 2px 0 0 2px;
+}
+
+.index-tab {
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: #c4573b;
+  color: #fbf7ee;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 3px 3px 0 0;
+}
+
+/* Ruled notebook page for the answer */
+.notebook-page {
+  background-color: #fbf7ee;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 33px,
+    rgba(15, 28, 46, 0.09) 34px
+  );
+  background-position: 0 6px;
+  position: relative;
+}
+
+.notebook-page::before {
+  content: "";
+  position: absolute;
+  left: 52px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(196, 87, 59, 0.35);
+}
+
+.chapter-number {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #c4573b;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #e8a33d;
+  outline-offset: 2px;
+}
